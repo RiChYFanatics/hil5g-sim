@@ -1,0 +1,48 @@
+scenario,family,traffic,load,rb,notes
+UDP-LIGHT-RB10,udp_baseline,udp,light,10,UDP-only baseline; 100B @ 20ms = 0.04 Mbit/s
+UDP-MED-RB10,udp_baseline,udp,med,10,UDP-only baseline; 1200B @ 5ms = 1.92 Mbit/s
+UDP-HEAVY2-RB10,udp_baseline,udp,heavy2,10,UDP-only baseline; 1200B @ 3ms = 3.20 Mbit/s
+UDP-LIGHT-RB5,udp_baseline,udp,light,5,UDP-only baseline; 100B @ 20ms = 0.04 Mbit/s
+UDP-MED-RB5,udp_baseline,udp,med,5,UDP-only baseline; 1200B @ 5ms = 1.92 Mbit/s
+UDP-HEAVY2-RB5,udp_baseline,udp,heavy2,5,UDP-only baseline; 1200B @ 3ms = 3.20 Mbit/s
+TCP-LIGHT-RB10,tcp_baseline,tcp,light,10,TCP-only baseline; 1 req/reply flow thinkTime 20ms (NewReno)
+TCP-MED-RB10,tcp_baseline,tcp,med,10,TCP-only baseline; 2 req/reply flows thinkTime 10ms (NewReno)
+TCP-HEAVY-RB10,tcp_baseline,tcp,heavy,10,TCP-only baseline; 3 req/reply flows thinkTime 5ms (NewReno)
+Mixed-BULK-RB10-C0_25,mixed_bulk,mixed,0.25,10,UDP-MED foreground + 2 sustained bulk TCP flows capped 0.25 Mbit/s/flow
+Mixed-BULK-RB10-C0_3,mixed_bulk,mixed,0.3,10,Matched comparator for BURST-D100; 0.3 Mbit/s/flow
+Mixed-BULK-RB10-C0_5,mixed_bulk,mixed,0.5,10,Sustained bulk TCP 0.5 Mbit/s/flow
+Mixed-BULK-RB10-C0_75,mixed_bulk,mixed,0.75,10,Matched comparator for BURST-D250; 0.75 Mbit/s/flow
+Mixed-BULK-RB10-C1,mixed_bulk,mixed,1.0,10,Sustained bulk TCP 1.0 Mbit/s/flow
+Mixed-BULK-RB10-C1_5,mixed_bulk,mixed,1.5,10,Matched comparator for BURST-D500/D1000; 1.5 Mbit/s/flow
+Mixed-BULK-RB10-C2,mixed_bulk,mixed,2.0,10,Sustained bulk TCP 2.0 Mbit/s/flow (above sat)
+Mixed-BULK-RB10-C2_5,mixed_bulk,mixed,2.5,10,Sustained bulk TCP 2.5 Mbit/s/flow (above sat)
+Mixed-BULK-RB10-C3,mixed_bulk,mixed,3.0,10,Sustained bulk TCP 3.0 Mbit/s/flow (above sat)
+Mixed-BULK-RB5-C0_25,mixed_bulk,mixed,0.25,5,UDP-MED foreground + 2 sustained bulk TCP flows capped 0.25 Mbit/s/flow
+Mixed-BULK-RB5-C0_3,mixed_bulk,mixed,0.3,5,Matched comparator for BURST-D100; 0.3 Mbit/s/flow
+Mixed-BULK-RB5-C0_5,mixed_bulk,mixed,0.5,5,Sustained bulk TCP 0.5 Mbit/s/flow
+Mixed-BULK-RB5-C0_75,mixed_bulk,mixed,0.75,5,Matched comparator for BURST-D250; 0.75 Mbit/s/flow
+Mixed-BULK-RB5-C1,mixed_bulk,mixed,1.0,5,Sustained bulk TCP 1.0 Mbit/s/flow
+Mixed-BULK-RB5-C1_5,mixed_bulk,mixed,1.5,5,Matched comparator for BURST-D500/D1000; 1.5 Mbit/s/flow (above RB5 sat)
+Mixed-BULK-RB5-C2,mixed_bulk,mixed,2.0,5,Sustained bulk TCP 2.0 Mbit/s/flow (above sat)
+Mixed-BULK-RB5-C2_5,mixed_bulk,mixed,2.5,5,Sustained bulk TCP 2.5 Mbit/s/flow (above sat)
+Mixed-BULK-RB5-C3,mixed_bulk,mixed,3.0,5,Sustained bulk TCP 3.0 Mbit/s/flow (above sat)
+Mixed-TRADEOFF-RB10-U20,tradeoff,mixed,-,10,Anti-correlated: UDP 10ms(0.96Mbit/s) + bulk TCP cap 3.0 Mbit/s/flow (TCP-heavy)
+Mixed-TRADEOFF-RB10-U50,tradeoff,mixed,-,10,Anti-correlated: UDP 5ms(1.92Mbit/s) + bulk TCP cap 1.5 Mbit/s/flow (balanced)
+Mixed-TRADEOFF-RB10-U80,tradeoff,mixed,-,10,Anti-correlated: UDP 3ms(3.2Mbit/s) + bulk TCP cap 0.5 Mbit/s/flow (UDP-heavy)
+Mixed-TRADEOFF-RB5-U20,tradeoff,mixed,-,5,Anti-correlated: UDP 10ms(0.96Mbit/s) + bulk TCP cap 3.0 Mbit/s/flow (TCP-heavy)
+Mixed-TRADEOFF-RB5-U50,tradeoff,mixed,-,5,Anti-correlated: UDP 5ms(1.92Mbit/s) + bulk TCP cap 1.5 Mbit/s/flow (balanced)
+Mixed-TRADEOFF-RB5-U80,tradeoff,mixed,-,5,Anti-correlated: UDP 3ms(3.2Mbit/s) + bulk TCP cap 0.5 Mbit/s/flow (UDP-heavy)
+Mixed-BURST-RB10-D100,burst,mixed,0.3,10,Bursty TCP 3Mbit/s ON 100ms/900ms (10% duty) = 0.3 avg; matches BULK-C0_3
+Mixed-BURST-RB10-D250,burst,mixed,0.75,10,Bursty TCP 3Mbit/s ON 250ms/750ms (25% duty) = 0.75 avg; matches BULK-C0_75
+Mixed-BURST-RB10-D500,burst,mixed,1.5,10,Bursty TCP 3Mbit/s ON 500ms/500ms (50% duty) = 1.5 avg; matches BULK-C1_5
+Mixed-BURST-RB10-D1000,burst,mixed,1.5,10,Bursty TCP 3Mbit/s ON 1000ms/1000ms (50% duty 2s period) = 1.5 avg; matches BULK-C1_5
+Mixed-BURST-RB5-D100,burst,mixed,0.3,5,Bursty TCP 3Mbit/s ON 100ms/900ms (10% duty) = 0.3 avg; matches BULK-C0_3
+Mixed-BURST-RB5-D250,burst,mixed,0.75,5,Bursty TCP 3Mbit/s ON 250ms/750ms (25% duty) = 0.75 avg; matches BULK-C0_75
+Mixed-BURST-RB5-D500,burst,mixed,1.5,5,Bursty TCP 3Mbit/s ON 500ms/500ms (50% duty) = 1.5 avg; matches BULK-C1_5
+Mixed-BURST-RB5-D1000,burst,mixed,1.5,5,Bursty TCP 3Mbit/s ON 1000ms/1000ms (50% duty 2s period) = 1.5 avg; matches BULK-C1_5
+Mixed-KNEE-RB10-L1,knee,mixed,L1,10,1-hour sweep (Reno-captured); only L1 complete on RB10
+Mixed-KNEE-RB5-L2,knee,mixed,L2,5,1-hour sweep (Reno-captured)
+Mixed-KNEE-RB5-L3,knee,mixed,L3,5,1-hour sweep (Reno-captured)
+Mixed-KNEE-RB5-L4,knee,mixed,L4,5,1-hour sweep (Reno-captured)
+Mixed-KNEE-RB5-L5,knee,mixed,L5,5,1-hour sweep (Reno-captured); TCP-side delay vectors lost in disk reclamation
+Mixed-KNEE-RB5-L6,knee,mixed,L6,5,1-hour sweep (Reno-captured)

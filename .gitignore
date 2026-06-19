@@ -1,0 +1,17 @@
+# OMNeT++ simulation output
+results/
+*.sca
+*.vec
+*.vci
+
+# Python
+__pycache__/
+*.pyc
+
+# Backups / scratch
+*.bak
+*.bak_*
+
+# OS
+.DS_Store
+Thumbs.db
